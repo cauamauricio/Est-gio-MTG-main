@@ -1,430 +1,71 @@
 /* ==================================================
-   RESET E BASE GLOBAL
+   MTG - visual premium, responsivo e sem dependências
 ================================================== */
+
+:root {
+    --verde: #16a34a;
+    --verde-2: #22c55e;
+    --verde-escuro: #065f46;
+    --verde-profundo: #052e24;
+    --verde-claro: #ecfdf5;
+    --azul-escuro: #0f172a;
+    --texto: #334155;
+    --texto-claro: #64748b;
+    --branco: #ffffff;
+    --fundo: #f8fafc;
+    --borda: rgba(15, 23, 42, 0.09);
+    --sombra-suave: 0 18px 45px rgba(15, 23, 42, 0.10);
+    --sombra-media: 0 24px 70px rgba(15, 23, 42, 0.16);
+    --sombra-verde: 0 24px 70px rgba(22, 163, 74, 0.24);
+    --raio: 26px;
+    --container: 1180px;
+    --transicao: 260ms ease;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(34, 197, 94, 0.14), transparent 34rem),
+        linear-gradient(180deg, #ffffff 0%, var(--fundo) 45%, #ffffff 100%);
+    color: var(--texto);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
 }
 
 main {
     flex: 1;
 }
 
-/* ==================================================
-   VARIÁVEIS
-================================================== */
-:root {
-    --verde: #1f9d55;
-    --verde-escuro: #14733f;
-    --verde-claro: #e6f4ec;
-    --cinza: #444;
-    --branco: #fff;
-    --sombra: 0 15px 40px rgba(0,0,0,0.18);
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
 }
 
 /* ==================================================
-   HEADER – PADRÃO INSTITUCIONAL (IGUAL REFERÊNCIA)
+   ANIMAÇÕES
 ================================================== */
-.cabecalho {
-    background: #fff;
-    border-bottom: 1px solid #ddd;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
 
-.container-cabecalho {
-    max-width: 1400px;
-    margin: auto;
-    padding: 14px 32px;          /* 🔑 altura confortável */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 88px;            /* 🔑 padrão institucional */
-}
-
-/* LOGO + FRASE – COLADAS */
-.logo-clinica {
-    display: flex;
-    align-items: center;
-    gap: 6px;              /* 🔑 distância mínima entre logo e frase */
-}
-
-/* LOGO MTG */
-.logo-clinica img:first-child {
-    height: 190px;        /* ajuste se quiser */
-    width: auto;
-    margin-right: 0;      /* garante zero espaço */
-}
-
-
-/* LOGO – AJUSTE VISUAL REAL */
-.logo-imagem {
-    height: 200px;        /* 🔑 maior presença */
-    width: auto;
-    max-width: 420px;    /* permite respirar */
-}
-
-
-/* MENU */
-.menu-navegacao {
-    list-style: none;
-    display: flex;
-    gap: 26px;
-    align-items: center;
-}
-
-.menu-navegacao a {
-    font-size: 16px;
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--cinza);
-}
-
-.menu-navegacao a:hover {
-    color: var(--verde);
-}
-
-/* BOTÃO CONTATO */
-.botao-contato {
-    background: var(--verde);
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.botao-contato:hover {
-    background: var(--verde-escuro);
-}
-
-
-
-/* ==================================================
-   HERO – HOME
-================================================== */
-.pagina-home .hero-home {
-    position: relative;
-    background: linear-gradient(120deg, var(--verde), #2ecc71);
-    color: white;
-    padding: 140px 25px;
-    text-align: center;
-    overflow: hidden;
-}
-
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at top, rgba(255,255,255,0.15), transparent 60%);
-}
-
-.hero-conteudo {
-    position: relative;
-    max-width: 900px;
-    margin: auto;
-}
-
-.hero-home h2 {
-    font-size: 46px;
-    margin-bottom: 18px;
-}
-
-.hero-home p {
-    font-size: 18px;
-    margin-bottom: 40px;
-}
-
-.botao-principal {
-    background: white;
-    color: var(--verde);
-    padding: 16px 32px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-/* ==================================================
-   CARDS – HOME
-================================================== */
-.pagina-home .secao-cards {
-    padding: 80px 25px;
-    background: linear-gradient(180deg, #f9fdfb, var(--verde-claro));
-}
-
-.cards-grid {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 28px;
-}
-
-.card-glass {
-    background: rgba(255,255,255,0.65);
-    backdrop-filter: blur(12px);
-    border-radius: 20px;
-    padding: 30px;
-    box-shadow: var(--sombra);
-    text-align: center;
-    transition: 0.4s;
-}
-
-.card-glass:hover {
-    transform: translateY(-10px);
-}
-
-/* ==================================================
-   SERVIÇOS – HOME
-================================================== */
-.secao-servico {
-    max-width: 1400px;
-    margin: auto;
-    padding: 90px 25px;
-    display: flex;
-    gap: 70px;
-    align-items: center;
-}
-
-.secao-servico.invertido {
-    flex-direction: row-reverse;
-}
-
-.servico-texto h2 {
-    font-size: 36px;
-    color: var(--verde);
-}
-
-.servico-imagem img {
-    width: 420px;
-    border-radius: 20px;
-    box-shadow: var(--sombra);
-}
-
-/* ==================================================
-   AVALIAÇÕES / CARROSSEL (FUNCIONAL)
-================================================== */
-.secao-avaliacoes {
-    padding: 90px 25px;
-    background: #0f2f1f;
-    color: white;
-}
-
-.secao-avaliacoes h2 {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-/* ================= CARROSSEL DE AVALIAÇÕES – SEM DISTORÇÃO ================= */
-
-.carrossel {
-    max-width: 1200px;
-    margin: auto;
-    display: flex;
-    gap: 28px;
-    overflow-x: auto;
-    padding: 20px 10px 30px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-}
-
-.slide {
-    flex: 0 0 320px;          /* largura confortável */
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 12px;
-    scroll-snap-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
-}
-
-.slide img {
-    width: 100%;
-    height: auto;             /* 🔑 NÃO achata */
-    max-height: 420px;        /* limite elegante */
-    object-fit: contain;      /* 🔑 NÃO corta */
-}
-
-
-/* ==================================================
-   HERO – CONTATO
-================================================== */
-.pagina-contato .hero-interno {
-    padding: 90px 25px;
-    background: linear-gradient(120deg, var(--verde), #2ecc71);
-    color: white;
-    text-align: center;
-}
-
-.pagina-contato .hero-interno h2 {
-    font-size: 42px;
-    margin-bottom: 10px;
-}
-
-/* ==================================================
-   CONTATO
-================================================== */
-.pagina-contato .secao-contato {
-    padding: 80px 25px;
-    background: #f9fdfb;
-}
-
-.contato-endereco {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 40px;
-    margin-bottom: 70px;
-}
-
-/* ================= CARD ENDEREÇO – PADRÃO GRANDE ================= */
-.endereco-info {
-    background: linear-gradient(135deg, var(--verde), var(--verde-escuro));
-    color: white;
-    padding: 48px;
-    border-radius: 18px;
-    box-shadow: var(--sombra);
-    min-height: 220px;              /* força presença visual */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-/* ícone */
-.endereco-info i {
-    font-size: 34px;
-    margin-bottom: 14px;
-    opacity: 0.95;
-}
-
-/* título (nome da unidade) */
-.endereco-info h3 {
-    font-size: 28px;                /* MAIS FORTE */
-    font-weight: 600;
-    margin-bottom: 12px;
-}
-
-/* texto do endereço */
-.endereco-info p {
-    font-size: 16px;
-    line-height: 1.6;
-    opacity: 0.95;
-}
-
-
-.endereco-mapa iframe {
-    width: 100%;
-    height: 340px;
-    border-radius: 18px;
-    border: none;
-}
-
-.contato-cards {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 28px;
-}
-
-.contato-card {
-    background: #fff;
-    padding: 30px 20px;
-    border-radius: 18px;
-    text-align: center;
-    box-shadow: var(--sombra);
-    text-decoration: none;
-    color: var(--cinza);
-    transition: 0.3s;
-}
-
-.contato-card i {
-    font-size: 34px;
-    color: var(--verde);
-    margin-bottom: 12px;
-}
-
-.contato-card h4 {
-    font-size: 18px;
-    margin-bottom: 6px;
-    color: #222;
-}
-
-.contato-card span {
-    font-size: 14px;
-    color: #666;
-}
-
-/* ==================================================
-   RODAPÉ
-================================================== */
-.rodape {
-    background: var(--verde);
-    color: white;
-    text-align: center;
-    padding: 30px;
-}
-
-/* ==================================================
-   RESPONSIVO
-================================================== */
-@media (max-width: 900px) {
-    .cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .secao-servico {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .contato-endereco {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    .cards-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .logo-imagem {
-        width: 200px;
-    }
-
-    .hero-home h2 {
-        font-size: 34px;
-    }
-}
-
-
-/* ==================================================
-   ANIMAÇÕES GLOBAIS
-================================================== */
-* {
-    transition: color 0.25s ease, 
-                background-color 0.25s ease, 
-                transform 0.25s ease, 
-                box-shadow 0.25s ease;
-}
-
-/* animações base */
 @keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(28px);
     }
     to {
         opacity: 1;
@@ -432,829 +73,1391 @@ main {
     }
 }
 
-@keyframes fadeLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
 }
 
-@keyframes fadeRight {
-    from {
-        opacity: 0;
-        transform: translateX(40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 0.75; }
+    50% { transform: scale(1.08); opacity: 0.95; }
 }
+
+.fade-up {
+    animation: fadeUp 760ms ease both;
+}
+
+.delay-1 { animation-delay: 120ms; }
+.delay-2 { animation-delay: 220ms; }
+.delay-3 { animation-delay: 320ms; }
+.delay-4 { animation-delay: 420ms; }
 
 /* ==================================================
-   HEADER – MAIS VIDA
+   HEADER
 ================================================== */
-.cabecalho {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(8px);
-}
-
-.menu-navegacao a:hover {
-    color: var(--verde);
-    transform: translateY(-2px);
-}
-
-.botao-contato:hover {
-    background: var(--verde-escuro);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
-}
-
-/* ==================================================
-   HERO – ENTRADA IMPACTANTE
-================================================== */
-.hero-home h2 {
-    animation: fadeUp 0.9s ease forwards;
-}
-
-.hero-home p {
-    animation: fadeUp 1.2s ease forwards;
-}
-
-.botao-principal {
-    animation: fadeUp 1.4s ease forwards;
-}
-
-.botao-principal:hover {
-    transform: translateY(-4px) scale(1.03);
-    box-shadow: 0 18px 40px rgba(0,0,0,0.25);
-}
-
-/* ==================================================
-   CARDS – GLASS PREMIUM
-================================================== */
-.card-glass {
-    animation: fadeUp 0.9s ease forwards;
-}
-
-.card-glass:hover {
-    transform: translateY(-14px) scale(1.03);
-    box-shadow: 0 30px 70px rgba(0,0,0,0.28);
-    background: rgba(255,255,255,0.78);
-}
-
-/* ==================================================
-   SERVIÇOS – ANIMAÇÃO LATERAL
-================================================== */
-.secao-servico {
-    animation: fadeUp 1s ease forwards;
-}
-
-.secao-servico:not(.invertido) .servico-texto {
-    animation: fadeLeft 1s ease forwards;
-}
-
-.secao-servico.invertido .servico-texto {
-    animation: fadeRight 1s ease forwards;
-}
-
-.servico-imagem img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 35px 70px rgba(0,0,0,0.35);
-}
-
-/* ==================================================
-   CARROSSEL – MAIS SUAVE
-================================================== */
-.carrossel {
-    scroll-behavior: smooth;
-}
-
-.slide {
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.slide:hover {
-    transform: scale(1.08);
-    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
-}
-
-/* ==================================================
-   CONTATO – EFEITO PREMIUM
-================================================== */
-.endereco-info {
-    animation: fadeLeft 1s ease forwards;
-}
-
-.endereco-info:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 30px 70px rgba(0,0,0,0.35);
-}
-
-.contato-card {
-    animation: fadeUp 1s ease forwards;
-}
-
-.contato-card:hover {
-    transform: translateY(-10px) scale(1.04);
-    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
-}
-
-.contato-card i {
-    transition: transform 0.3s ease;
-}
-
-.contato-card:hover i {
-    transform: scale(1.2);
-}
-
-/* ==================================================
-   RODAPÉ – FECHAMENTO SUAVE
-================================================== */
-.rodape {
-    animation: fadeUp 1.2s ease forwards;
-}
-
-/* ==================================================
-   HERO SERVIÇOS
-================================================== */
-.hero-servicos {
-    position: relative;
-    height: 300px;
-    background: url("./image/hero-servicos.jpg") center/cover no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.overlay-verde {
-    position: absolute;
-    inset: 0;
-    background:var(--verde);
-}
-
-.hero-servicos-conteudo {
-    position: relative;
-    z-index: 1;
-}
-
-.hero-servicos h1 {
-    color: #fff;
-    font-size: 46px;
-    font-weight: 700;
-}
-
-/* ==================================================
-   TEXTO INTRO SERVIÇOS
-================================================== */
-.secao-texto-servicos {
-    max-width: 1000px;
-    margin: 80px auto 40px;
-    padding: 0 25px;
-}
-
-.secao-texto-servicos h2 {
-    color: var(--verde);
-    font-size: 32px;
-    margin-bottom: 20px;
-}
-
-.secao-texto-servicos p {
-    font-size: 16px;
-    line-height: 1.7;
-    color: #333;
-}
-
-/* ==================================================
-   LISTA DE SERVIÇOS
-================================================== */
-.secao-servicos-lista {
-    max-width: 1200px;
-    margin: auto;
-    padding: 40px 25px 90px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
-}
-
-.card-servico {
-    background: #fff;
-    border-radius: 18px;
-    padding: 36px;
-    box-shadow: 0 18px 45px rgba(0,0,0,0.12);
-    transition: 0.4s;
-}
-
-.card-servico:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 28px 65px rgba(0,0,0,0.18);
-}
-
-.card-servico h3 {
-    color: var(--verde);
-    font-size: 20px;
-    margin-bottom: 14px;
-}
-
-.card-servico p {
-    font-size: 15px;
-    color: #444;
-    margin-bottom: 18px;
-}
-
-.card-servico ul {
-    padding-left: 18px;
-    margin-bottom: 22px;
-}
-
-.card-servico li {
-    margin-bottom: 6px;
-    font-size: 14px;
-}
-
-.botao-secundario {
-    display: inline-block;
-    background: var(--verde);
-    color: #fff;
-    padding: 10px 22px;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.botao-secundario:hover {
-    background: var(--verde-escuro);
-}
-
-/* ==================================================
-   SERVIÇOS – PADRÃO CLÍNICO PROFISSIONAL
-================================================== */
-.secao-servicos-detalhados {
-    max-width: 1100px;
-    margin: 80px auto;
-    padding: 0 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-}
-
-.servico-box {
-    background: #fff;
-    border: 1px solid #e2e2e2;
-    border-radius: 10px;
-    padding: 28px 30px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-}
-
-/* HEADER DO CARD */
-.servico-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 14px;
-}
-
-.servico-header img {
-    width: 34px;
-    height: auto;
-}
-
-.servico-header h3 {
-    font-size: 20px;
-    color: #1f7a3f;
-}
-
-/* TEXTO */
-.servico-box p {
-    font-size: 14px;
-    color: #444;
-    line-height: 1.6;
-    margin-bottom: 14px;
-}
-
-/* LISTA VERDE */
-.lista-servico {
-    list-style: none;
-    padding-left: 0;
-    margin-bottom: 18px;
-}
-
-.lista-servico li {
-    font-size: 14px;
-    color: #1f7a3f;
-    margin-bottom: 6px;
-    position: relative;
-    padding-left: 18px;
-}
-
-.lista-servico li::before {
-    content: "✔";
-    position: absolute;
-    left: 0;
-    color: #1f9d55;
-    font-size: 12px;
-}
-
-/* BOTÃO */
-.btn-servico {
-    display: inline-block;
-    background: #1f7a3f;
-    color: #fff;
-    padding: 8px 18px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.btn-servico:hover {
-    background: #145c2f;
-}
-
-/* ==================================================
-   EFEITOS PREMIUM – MTG
-================================================== */
-
-/* ========= LOGO ========= */
-.logo-clinica img {
-    transition: transform .4s ease, filter .4s ease;
-}
-
-.logo-clinica:hover img:first-child {
-    transform: scale(1.04);
-}
-
-.logo-clinica:hover img:last-child {
-    filter: drop-shadow(0 6px 12px rgba(31,157,85,.45));
-}
-
-/* ========= MENU ========= */
-.menu-navegacao li {
-    position: relative;
-}
-
-.menu-navegacao a::after {
-    content: "";
-    position: absolute;
-    bottom: -6px;
-    left: 0;
-    width: 0%;
-    height: 3px;
-    background: linear-gradient(90deg, var(--verde), #2ecc71);
-    border-radius: 6px;
-    transition: width .35s ease;
-}
-
-.menu-navegacao a:hover::after {
-    width: 100%;
-}
-
-/* ========= BOTÃO CONTATO ========= */
-.botao-contato {
-    box-shadow: 0 10px 25px rgba(31,157,85,.35);
-}
-
-.botao-contato:hover {
-    box-shadow: 0 18px 45px rgba(31,157,85,.55);
-    transform: translateY(-3px);
-}
-
-/* ========= HERO ========= */
-.hero-home::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, rgba(255,255,255,.06), transparent 60%);
-    pointer-events: none;
-}
-
-.hero-home h2 {
-    text-shadow: 0 10px 30px rgba(0,0,0,.25);
-}
-
-.hero-home p {
-    text-shadow: 0 6px 20px rgba(0,0,0,.18);
-}
-
-/* ========= BOTÃO HERO ========= */
-.botao-principal {
-    box-shadow: 0 18px 45px rgba(0,0,0,.25);
-}
-
-.botao-principal:hover {
-    box-shadow: 0 28px 65px rgba(0,0,0,.35);
-}
-
-/* ========= CARDS HOME ========= */
-.card-glass::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, rgba(31,157,85,.12), transparent 70%);
-    opacity: 0;
-    transition: opacity .4s ease;
-}
-
-.card-glass:hover::before {
-    opacity: 1;
-}
-
-/* ========= SEÇÃO SERVIÇOS (IMAGEM) ========= */
-.servico-imagem img {
-    transition: transform .5s ease, box-shadow .5s ease;
-}
-
-.servico-imagem img:hover {
-    transform: scale(1.08) rotate(.3deg);
-}
-
-/* ========= CARROSSEL ========= */
-.carrossel::-webkit-scrollbar {
-    height: 10px;
-}
-
-.carrossel::-webkit-scrollbar-track {
-    background: rgba(255,255,255,.15);
-    border-radius: 20px;
-}
-
-.carrossel::-webkit-scrollbar-thumb {
-    background: linear-gradient(90deg, var(--verde), #2ecc71);
-    border-radius: 20px;
-}
-
-.slide::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 12px;
-    box-shadow: inset 0 0 0 1px rgba(31,157,85,.35);
-    opacity: 0;
-    transition: opacity .3s ease;
-}
-
-.slide:hover::after {
-    opacity: 1;
-}
-
-/* ========= SERVIÇOS DETALHADOS ========= */
-.servico-box {
-    position: relative;
-    overflow: hidden;
-}
-
-.servico-box::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, rgba(31,157,85,.08), transparent 70%);
-    opacity: 0;
-    transition: opacity .4s ease;
-}
-
-.servico-box:hover::before {
-    opacity: 1;
-}
-
-.servico-box:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 22px 55px rgba(0,0,0,.18);
-}
-
-/* ========= LISTA VERDE ========= */
-.lista-servico li {
-    transition: transform .25s ease, color .25s ease;
-}
-
-.lista-servico li:hover {
-    transform: translateX(6px);
-    color: var(--verde-escuro);
-}
-
-/* ========= BOTÃO SERVIÇO ========= */
-.btn-servico {
-    box-shadow: 0 10px 28px rgba(31,157,85,.35);
-}
-
-.btn-servico:hover {
-    box-shadow: 0 20px 50px rgba(31,157,85,.55);
-    transform: translateY(-2px);
-}
-
-/* ========= CONTATO ========= */
-.contato-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 18px;
-    background: linear-gradient(120deg, rgba(31,157,85,.12), transparent 70%);
-    opacity: 0;
-    transition: opacity .4s ease;
-}
-
-.contato-card:hover::before {
-    opacity: 1;
-}
-
-/* ========= RODAPÉ ========= */
-.rodape {
-    box-shadow: inset 0 12px 30px rgba(0,0,0,.25);
-}
-
-/* ==================================================
-   SOBRE – HERO
-================================================== */
-.sobre-hero {
-    position: relative;
-    height: 320px;
-    background: var(--verde)
-    url("./image/hero-sobre.jpg") center/cover no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.sobre-hero-texto {
-    color: #fff;
-    max-width: 800px;
-    padding: 0 20px;
-    animation: fadeUp 1s ease forwards;
-}
-
-.sobre-hero-texto h2 {
-    font-size: 48px;
-    margin-bottom: 14px;
-    font-weight: 700;
-}
-
-.sobre-hero-texto p {
-    font-size: 18px;
-    opacity: 0.95;
-}
-
-/* ==================================================
-   BLOCO INSTITUCIONAL
-================================================== */
-.sobre-institucional {
-    padding: 90px 25px;
-    background: #f9fdfb;
-}
-
-.sobre-institucional-container {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 60px;
-    align-items: center;
-}
-
-.sobre-imagem img {
-    width: 100%;
-    max-width: 420px;
-    border-radius: 22px;
-    box-shadow: 0 30px 70px rgba(0,0,0,0.25);
-    transition: transform .5s ease, box-shadow .5s ease;
-}
-
-.sobre-imagem img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 40px 90px rgba(0,0,0,0.35);
-}
-
-.sobre-texto h3 {
-    font-size: 34px;
-    color: var(--verde);
-    margin-bottom: 20px;
-}
-
-.sobre-texto p {
-    font-size: 16px;
-    line-height: 1.8;
-    color: #333;
-    margin-bottom: 14px;
-}
-
-/* ==================================================
-   NÚMEROS / DESTAQUES
-================================================== */
-.sobre-numeros {
-    background: linear-gradient(135deg, var(--verde), var(--verde-escuro));
-    padding: 70px 25px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    text-align: center;
-}
-
-.numero-box {
-    color: #fff;
-    animation: fadeUp 1s ease forwards;
-}
-
-.numero-box h4 {
-    font-size: 42px;
-    font-weight: 800;
-    margin-bottom: 6px;
-}
-
-.numero-box span {
-    font-size: 15px;
-    opacity: 0.9;
-}
-
-/* ==================================================
-   MISSÃO / VISÃO / VALORES
-================================================== */
-.sobre-valores {
-    padding: 90px 25px;
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 32px;
-}
-
-.valor-card {
-    background: #fff;
-    padding: 36px 30px;
-    border-radius: 20px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.12);
-    transition: all .4s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.valor-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(31,157,85,0.08), transparent);
-    opacity: 0;
-    transition: .4s;
-}
-
-.valor-card:hover::before {
-    opacity: 1;
-}
-
-.valor-card:hover {
-    transform: translateY(-12px);
-    box-shadow: 0 35px 80px rgba(0,0,0,0.25);
-}
-
-.valor-card h3 {
-    font-size: 22px;
-    color: var(--verde);
-    margin-bottom: 14px;
-}
-
-.valor-card p,
-.valor-card li {
-    font-size: 15px;
-    color: #444;
-    line-height: 1.7;
-}
-
-.valor-card ul {
-    padding-left: 18px;
-}
-
-/* ==================================================
-   RESPONSIVO – SOBRE
-================================================== */
-@media (max-width: 900px) {
-
-    .sobre-institucional-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-
-    .sobre-imagem img {
-        margin: auto;
-    }
-
-    .sobre-numeros {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-
-    .sobre-hero-texto h2 {
-        font-size: 36px;
-    }
-}
-
-
-/* ================= NAV PREMIUM ================= */
-
-/* ================= NAV MTG – ALTURA CONTROLADA ================= */
 
 .nav-premium {
     position: sticky;
     top: 0;
-    z-index: 999;
-
-    /* 🔑 ALTURA FIXA */
-    height: 82px;
-
-    background: linear-gradient(
-        120deg,
-        #145c2f,
-        #1f9d55,
-        #14733f
-    );
-
-    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
 }
 
-/* CONTAINER */
 .nav-container {
-    max-width: 1400px;
-    height: 100%;                 /* 🔑 trava na altura da nav */
-    margin: auto;
-    padding: 0 32px;
-
+    width: min(var(--container), calc(100% - 40px));
+    min-height: 86px;
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 28px;
 }
 
-/* LOGO */
 .nav-logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    height: 100%;                 /* 🔑 nunca estoura a nav */
+    text-decoration: none;
+    transition: transform var(--transicao), filter var(--transicao);
+}
+
+.nav-logo:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: drop-shadow(0 12px 18px rgba(22, 163, 74, 0.18));
 }
 
 .nav-logo img {
-    height: 120px;                /* 🔥 pode aumentar SEM esticar nav */
-    max-height: none;
-    width: auto;
-
-    transform: translateY(8px);   /* ajuste fino visual */
-    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
+    width: 118px;
+    height: 76px;
+    object-fit: contain;
 }
 
-/* MENU */
 .nav-menu {
     display: flex;
-    gap: 34px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px;
+    background: rgba(241, 245, 249, 0.78);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 999px;
+}
+
+.nav-menu a,
+.nav-cta a {
+    position: relative;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+    transition: color var(--transicao), background var(--transicao), transform var(--transicao), box-shadow var(--transicao);
 }
 
 .nav-menu a {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.9);
-    text-decoration: none;
-    position: relative;
+    color: #475569;
+    padding: 10px 18px;
+    border-radius: 999px;
 }
 
-.nav-menu a::after {
+.nav-menu a:hover,
+.nav-menu a.ativo {
+    color: var(--verde-escuro);
+    background: var(--branco);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.nav-cta a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    color: var(--branco);
+    background: linear-gradient(135deg, var(--verde), var(--verde-escuro));
+    box-shadow: 0 14px 30px rgba(22, 163, 74, 0.28);
+}
+
+.nav-cta a:hover,
+.nav-cta a.ativo {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 38px rgba(22, 163, 74, 0.36);
+}
+
+/* ==================================================
+   COMPONENTES GERAIS
+================================================== */
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: var(--verde);
+    font-size: 0.78rem;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.eyebrow::before {
     content: "";
+    width: 28px;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+}
+
+.secao-titulo {
+    width: min(780px, calc(100% - 40px));
+    margin: 0 auto 46px;
+    text-align: center;
+}
+
+.secao-titulo h2 {
+    color: var(--azul-escuro);
+    font-size: clamp(2rem, 4vw, 3.15rem);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+}
+
+.secao-titulo.claro h2,
+.secao-titulo.claro .eyebrow {
+    color: var(--branco);
+}
+
+.botao-principal,
+.botao-secundario,
+.btn-servico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 850;
+    letter-spacing: -0.01em;
+    transition: transform var(--transicao), box-shadow var(--transicao), background var(--transicao), color var(--transicao), border-color var(--transicao);
+}
+
+.botao-principal {
+    color: var(--branco);
+    background: linear-gradient(135deg, var(--verde-2), var(--verde-escuro));
+    box-shadow: var(--sombra-verde);
+}
+
+.botao-principal:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 80px rgba(22, 163, 74, 0.35);
+}
+
+.botao-secundario {
+    color: var(--branco);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+.botao-secundario:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.16);
+}
+
+.botao-secundario.verde {
+    color: var(--verde-escuro);
+    border-color: rgba(22, 163, 74, 0.2);
+    background: var(--verde-claro);
+}
+
+.botao-secundario.verde:hover {
+    background: #dcfce7;
+}
+
+.lista-check,
+.lista-servico {
+    list-style: none;
+}
+
+.lista-check li,
+.lista-servico li {
+    position: relative;
+    padding-left: 32px;
+    margin: 11px 0;
+    color: var(--texto);
+}
+
+.lista-check li::before,
+.lista-servico li::before {
+    content: "✓";
     position: absolute;
     left: 0;
-    bottom: -8px;
-    width: 0;
-    height: 2px;
-    background: #e6f4ec;
-    transition: 0.3s ease;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--branco);
+    background: linear-gradient(135deg, var(--verde-2), var(--verde));
+    font-size: 0.72rem;
+    font-weight: 900;
+    box-shadow: 0 8px 16px rgba(22, 163, 74, 0.22);
 }
 
-.nav-menu a:hover::after,
-.nav-menu a.ativo::after {
-    width: 100%;
+.lista-check.compacta li {
+    margin: 7px 0;
 }
 
-/* BOTÃO CTA */
-.nav-cta a {
-    padding: 11px 26px;
+/* ==================================================
+   HOME - HERO
+================================================== */
+
+.hero-home {
+    position: relative;
+    min-height: calc(100vh - 86px);
+    padding: 132px 20px 110px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: var(--branco);
+    background:
+        linear-gradient(120deg, rgba(5, 46, 36, 0.93), rgba(6, 95, 70, 0.82)),
+        url("./image/background.png") center/cover no-repeat;
+}
+
+.hero-home::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 22% 18%, rgba(34, 197, 94, 0.28), transparent 24rem),
+        radial-gradient(circle at 85% 72%, rgba(255, 255, 255, 0.16), transparent 28rem);
+    pointer-events: none;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 95%);
+}
+
+.hero-glow {
+    position: absolute;
     border-radius: 999px;
+    filter: blur(8px);
+    animation: pulseGlow 5s ease-in-out infinite;
+}
 
-    background: #e6f4ec;
-    color: #14733f;
+.hero-glow-1 {
+    width: 260px;
+    height: 260px;
+    left: -80px;
+    top: 100px;
+    background: rgba(34, 197, 94, 0.24);
+}
 
-    font-size: 13px;
+.hero-glow-2 {
+    width: 340px;
+    height: 340px;
+    right: -130px;
+    bottom: 20px;
+    background: rgba(255, 255, 255, 0.13);
+    animation-delay: 800ms;
+}
+
+.hero-conteudo {
+    position: relative;
+    z-index: 2;
+    width: min(920px, 100%);
+    text-align: center;
+}
+
+.hero-conteudo h1 {
+    font-size: clamp(2.65rem, 7vw, 5.8rem);
+    line-height: 0.98;
+    letter-spacing: -0.07em;
+    margin-bottom: 24px;
+}
+
+.hero-conteudo p {
+    width: min(760px, 100%);
+    margin: 0 auto 34px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+}
+
+.hero-acoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-card-flutuante {
+    position: absolute;
+    z-index: 3;
+    right: max(24px, calc((100vw - var(--container)) / 2));
+    bottom: 56px;
+    width: min(330px, calc(100% - 40px));
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 22px;
+    color: var(--branco);
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 22px 70px rgba(0, 0, 0, 0.24);
+    animation-name: fadeUp, floatCard;
+    animation-duration: 760ms, 4.8s;
+    animation-delay: 120ms, 1s;
+    animation-fill-mode: both, none;
+    animation-iteration-count: 1, infinite;
+}
+
+.hero-card-flutuante span {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--verde-2), var(--verde));
+    box-shadow: 0 16px 35px rgba(34, 197, 94, 0.25);
+}
+
+.hero-card-flutuante strong,
+.hero-card-flutuante small {
+    display: block;
+}
+
+.hero-card-flutuante small {
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.35;
+}
+
+/* ==================================================
+   CARDS HOME
+================================================== */
+
+.secao-cards,
+.secao-processo,
+.cta-final {
+    padding: 96px 20px;
+}
+
+.cards-grid,
+.processo-grid,
+.sobre-valores,
+.secao-servicos-detalhados,
+.contato-cards {
+    width: min(var(--container), calc(100% - 40px));
+    margin: 0 auto;
+    display: grid;
+    gap: 24px;
+}
+
+.cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card-glass,
+.valor-card,
+.processo-card,
+.servico-box,
+.contato-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: var(--raio);
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: var(--sombra-suave);
+    backdrop-filter: blur(16px);
+    transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+}
+
+.card-glass::before,
+.valor-card::before,
+.processo-card::before,
+.servico-box::before,
+.contato-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--verde-2), var(--verde-escuro));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transicao);
+}
+
+.card-glass:hover,
+.valor-card:hover,
+.processo-card:hover,
+.servico-box:hover,
+.contato-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--sombra-media);
+    border-color: rgba(34, 197, 94, 0.25);
+}
+
+.card-glass:hover::before,
+.valor-card:hover::before,
+.processo-card:hover::before,
+.servico-box:hover::before,
+.contato-card:hover::before {
+    transform: scaleX(1);
+}
+
+.card-glass {
+    padding: 30px;
+    text-align: center;
+}
+
+.card-icone,
+.service-icon,
+.contato-icone {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    font-size: 1.6rem;
+    background: linear-gradient(135deg, #dcfce7, #ffffff);
+    box-shadow: inset 0 0 0 1px rgba(22, 163, 74, 0.14), 0 16px 30px rgba(22, 163, 74, 0.13);
+}
+
+.card-glass h3,
+.valor-card h3,
+.processo-card h3,
+.servico-box h3,
+.contato-card h3 {
+    color: var(--azul-escuro);
+    font-size: 1.24rem;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: -0.025em;
+}
+
+.card-glass p,
+.valor-card p,
+.processo-card p,
+.servico-box p,
+.contato-card p {
+    color: var(--texto-claro);
+}
+
+/* ==================================================
+   BLOCOS DE SERVIÇO HOME
+================================================== */
+
+.secao-servico {
+    width: min(var(--container), calc(100% - 40px));
+    margin: 0 auto;
+    padding: 100px 0;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.secao-servico.invertido {
+    grid-template-columns: 0.9fr 1fr;
+}
+
+.secao-servico.invertido .servico-texto {
+    order: 2;
+}
+
+.secao-servico.invertido .servico-visual {
+    order: 1;
+}
+
+.servico-texto h2,
+.sobre-texto h2,
+.secao-texto-servicos h2,
+.hero-interno h1,
+.cta-card h2 {
+    color: var(--azul-escuro);
+    font-size: clamp(2.05rem, 4.5vw, 3.7rem);
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    margin-bottom: 20px;
+}
+
+.servico-texto p,
+.sobre-texto p,
+.secao-texto-servicos p,
+.hero-interno p {
+    color: var(--texto-claro);
+    font-size: 1.06rem;
+    margin-bottom: 24px;
+}
+
+.servico-visual {
+    position: relative;
+    min-height: 430px;
+    display: grid;
+    place-items: center;
+    border-radius: 36px;
+    background:
+        radial-gradient(circle at top left, rgba(34, 197, 94, 0.32), transparent 18rem),
+        linear-gradient(135deg, #ecfdf5, #ffffff 60%, #d1fae5);
+    box-shadow: var(--sombra-suave);
+    overflow: hidden;
+}
+
+.servico-visual::before {
+    content: "";
+    position: absolute;
+    inset: 26px;
+    border: 1px solid rgba(22, 163, 74, 0.16);
+    border-radius: 28px;
+}
+
+.servico-visual.dark {
+    background:
+        radial-gradient(circle at 70% 25%, rgba(34, 197, 94, 0.28), transparent 18rem),
+        linear-gradient(135deg, #052e24, #064e3b);
+}
+
+.visual-card {
+    position: absolute;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--sombra-media);
+    animation: floatCard 5s ease-in-out infinite;
+}
+
+.servico-visual.dark .visual-card {
+    color: var(--branco);
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.visual-card-maior {
+    width: min(330px, calc(100% - 48px));
+    left: 38px;
+    top: 54px;
+}
+
+.visual-card-menor {
+    width: min(260px, calc(100% - 48px));
+    right: 38px;
+    bottom: 58px;
+    animation-delay: 700ms;
+}
+
+.visual-card span {
+    display: inline-grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    font-size: 1.7rem;
+    background: linear-gradient(135deg, var(--verde-2), var(--verde-escuro));
+    box-shadow: 0 16px 32px rgba(22, 163, 74, 0.25);
+}
+
+.visual-card strong,
+.visual-card small {
+    display: block;
+}
+
+.visual-card strong {
+    color: inherit;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.visual-card small {
+    color: inherit;
+    opacity: 0.75;
+    line-height: 1.45;
+}
+
+/* ==================================================
+   PROCESSO
+================================================== */
+
+.secao-processo {
+    background:
+        linear-gradient(180deg, rgba(236, 253, 245, 0.7), rgba(255, 255, 255, 0.86)),
+        radial-gradient(circle at 90% 20%, rgba(34, 197, 94, 0.16), transparent 25rem);
+}
+
+.processo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.processo-card {
+    padding: 32px;
+}
+
+.processo-card span {
+    display: inline-flex;
+    margin-bottom: 28px;
+    color: var(--verde);
+    font-size: 3.3rem;
+    font-weight: 950;
+    line-height: 1;
+    letter-spacing: -0.08em;
+    opacity: 0.22;
+}
+
+/* ==================================================
+   AVALIAÇÕES
+================================================== */
+
+.secao-avaliacoes {
+    position: relative;
+    padding: 98px 0;
+    color: var(--branco);
+    background:
+        radial-gradient(circle at 15% 20%, rgba(34, 197, 94, 0.25), transparent 24rem),
+        linear-gradient(135deg, var(--verde-profundo), #031b16);
+    overflow: hidden;
+}
+
+.secao-avaliacoes::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.65;
+}
+
+.secao-avaliacoes > * {
+    position: relative;
+    z-index: 1;
+}
+
+.carrossel {
+    width: min(var(--container), calc(100% - 40px));
+    margin: 0 auto;
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    padding: 14px 4px 28px;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+}
+
+.slide {
+    flex: 0 0 410px;
+    scroll-snap-align: center;
+    border-radius: 24px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.23);
+    transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.slide:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.32);
+}
+
+.slide img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 18px;
+    background: var(--branco);
+}
+
+/* ==================================================
+   CTA FINAL E RODAPÉ
+================================================== */
+
+.cta-card {
+    width: min(960px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: clamp(36px, 7vw, 72px);
+    text-align: center;
+    border-radius: 38px;
+    color: var(--branco);
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.16), transparent 20rem),
+        linear-gradient(135deg, var(--verde-escuro), var(--verde-profundo));
+    box-shadow: var(--sombra-media);
+}
+
+.cta-card h2,
+.cta-card .eyebrow {
+    color: var(--branco);
+}
+
+.cta-card .botao-principal {
+    background: var(--branco);
+    color: var(--verde-escuro);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+}
+
+.rodape {
+    margin-top: auto;
+    padding: 28px max(20px, calc((100vw - var(--container)) / 2));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: rgba(255, 255, 255, 0.76);
+    background: #041f19;
+}
+
+.rodape strong {
+    display: block;
+    color: var(--branco);
+    font-size: 1.15rem;
+}
+
+.rodape p {
+    margin: 0;
+}
+
+/* ==================================================
+   HERO INTERNO
+================================================== */
+
+.hero-interno {
+    position: relative;
+    min-height: 430px;
+    padding: 94px 20px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, rgba(5, 46, 36, 0.94), rgba(6, 95, 70, 0.84)),
+        url("./image/background.png") center/cover no-repeat;
+}
+
+.hero-interno::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(34, 197, 94, 0.28), transparent 22rem),
+        radial-gradient(circle at 82% 80%, rgba(255, 255, 255, 0.14), transparent 26rem);
+}
+
+.hero-interno-conteudo {
+    position: relative;
+    z-index: 1;
+    width: min(860px, 100%);
+}
+
+.hero-interno h1,
+.hero-interno p,
+.hero-interno .eyebrow {
+    color: var(--branco);
+}
+
+.hero-interno p {
+    width: min(700px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+    color: rgba(255, 255, 255, 0.84);
+}
+
+/* ==================================================
+   SOBRE
+================================================== */
+
+.sobre-institucional {
+    width: min(var(--container), calc(100% - 40px));
+    margin: 0 auto;
+    padding: 98px 0;
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.logo-card {
+    position: relative;
+    min-height: 430px;
+    display: grid;
+    place-items: center;
+    border-radius: 38px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(34, 197, 94, 0.2), transparent 20rem),
+        linear-gradient(135deg, #ffffff, #ecfdf5);
+    box-shadow: var(--sombra-suave);
+    overflow: hidden;
+}
+
+.logo-card::before {
+    content: "";
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    border: 42px solid rgba(34, 197, 94, 0.10);
+}
+
+.logo-card img {
+    position: relative;
+    z-index: 1;
+    width: min(340px, 78%);
+    filter: drop-shadow(0 20px 32px rgba(15, 23, 42, 0.14));
+}
+
+.sobre-numeros {
+    width: min(var(--container), calc(100% - 40px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.numero-box {
+    padding: 34px 24px;
+    text-align: center;
+    border-radius: 28px;
+    color: var(--branco);
+    background: linear-gradient(135deg, var(--verde), var(--verde-escuro));
+    box-shadow: var(--sombra-verde);
+    transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.numero-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 28px 80px rgba(22, 163, 74, 0.30);
+}
+
+.numero-box h3 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+}
+
+.numero-box span {
+    opacity: 0.86;
     font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+}
+
+.sobre-valores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 98px 0;
+}
+
+.valor-card {
+    padding: 32px;
+}
+
+.valor-card .card-icone {
+    margin-left: 0;
+}
+
+/* ==================================================
+   SERVIÇOS
+================================================== */
+
+.secao-texto-servicos {
+    width: min(860px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 86px 0 34px;
+    text-align: center;
+}
+
+.secao-servicos-detalhados {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 48px 0 98px;
+}
+
+.servico-box {
+    padding: 28px;
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+}
+
+.servico-box.destaque {
+    color: var(--branco);
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), transparent 17rem),
+        linear-gradient(135deg, var(--verde-escuro), var(--verde-profundo));
+}
+
+.servico-box.destaque h3,
+.servico-box.destaque p,
+.servico-box.destaque li {
+    color: var(--branco);
+}
+
+.servico-box.destaque p,
+.servico-box.destaque li {
+    opacity: 0.86;
+}
+
+.servico-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.servico-header .service-icon {
+    margin: 0;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+}
+
+.lista-servico {
+    margin: 18px 0 24px;
+}
+
+.btn-servico {
+    margin-top: auto;
+    min-height: 46px;
+    padding-inline: 22px;
+    color: var(--verde-escuro);
+    background: var(--verde-claro);
+    border: 1px solid rgba(22, 163, 74, 0.16);
+}
+
+.btn-servico:hover {
+    color: var(--branco);
+    background: linear-gradient(135deg, var(--verde), var(--verde-escuro));
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(22, 163, 74, 0.24);
+}
+
+.servico-box.destaque .btn-servico {
+    background: var(--branco);
+    color: var(--verde-escuro);
+}
+
+/* ==================================================
+   CONTATO
+================================================== */
+
+.secao-contato {
+    padding: 86px 0 98px;
+}
+
+.contato-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 44px;
+}
+
+.contato-card {
+    padding: 28px;
+    text-align: center;
     text-decoration: none;
-
-    box-shadow: 0 10px 26px rgba(0,0,0,0.25);
-    transition: 0.35s ease;
 }
 
-.nav-cta a:hover {
-    transform: translateY(-2px);
-    background: #ffffff;
-    box-shadow: 0 16px 36px rgba(0,0,0,0.35);
+.contato-card.destaque {
+    color: var(--branco);
+    background: linear-gradient(135deg, var(--verde), var(--verde-escuro));
+    box-shadow: var(--sombra-verde);
 }
 
+.contato-card.destaque h3,
+.contato-card.destaque p {
+    color: var(--branco);
+}
+
+.contato-card .contato-icone {
+    margin-bottom: 14px;
+}
+
+.contato-icone.grande {
+    margin: 0 0 20px;
+    width: 64px;
+    height: 64px;
+    font-size: 1.8rem;
+}
+
+.contato-endereco {
+    width: min(var(--container), calc(100% - 40px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.endereco-info,
+.endereco-mapa {
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+}
+
+.endereco-info {
+    padding: 42px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+}
+
+.endereco-info h2 {
+    color: var(--azul-escuro);
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    margin-bottom: 14px;
+}
+
+.endereco-info p {
+    color: var(--texto-claro);
+    margin-bottom: 28px;
+}
+
+.endereco-mapa {
+    min-height: 430px;
+    background: #e2e8f0;
+}
+
+.endereco-mapa iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    border: 0;
+    filter: saturate(0.96) contrast(1.02);
+}
+
+/* ==================================================
+   RESPONSIVO
+================================================== */
+
+@media (max-width: 1050px) {
+    .cards-grid,
+    .secao-servicos-detalhados,
+    .contato-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .secao-servico,
+    .secao-servico.invertido,
+    .sobre-institucional,
+    .contato-endereco {
+        grid-template-columns: 1fr;
+    }
+
+    .secao-servico.invertido .servico-texto,
+    .secao-servico.invertido .servico-visual {
+        order: initial;
+    }
+
+    .hero-card-flutuante {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        margin-top: 42px;
+    }
+
+    .hero-home {
+        padding-bottom: 70px;
+    }
+}
+
+@media (max-width: 820px) {
+    .nav-container {
+        min-height: auto;
+        padding: 14px 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-logo img {
+        width: 104px;
+        height: 64px;
+    }
+
+    .nav-menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        border-radius: 22px;
+    }
+
+    .nav-cta a {
+        min-height: 42px;
+        padding: 0 16px;
+    }
+
+    .hero-home {
+        min-height: auto;
+        padding-top: 94px;
+    }
+
+    .hero-conteudo h1 {
+        letter-spacing: -0.055em;
+    }
+
+    .processo-grid,
+    .sobre-numeros,
+    .sobre-valores {
+        grid-template-columns: 1fr;
+    }
+
+    .servico-visual {
+        min-height: 360px;
+    }
+
+    .visual-card-maior,
+    .visual-card-menor {
+        left: 24px;
+        right: 24px;
+        width: auto;
+    }
+
+    .slide {
+        flex-basis: 330px;
+    }
+
+    .rodape {
+        text-align: center;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 620px) {
+    .cards-grid,
+    .secao-servicos-detalhados,
+    .contato-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-menu a {
+        padding: 9px 12px;
+        font-size: 0.88rem;
+    }
+
+    .hero-acoes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .botao-principal,
+    .botao-secundario {
+        width: 100%;
+    }
+
+    .secao-cards,
+    .secao-processo,
+    .cta-final,
+    .secao-avaliacoes,
+    .sobre-institucional,
+    .sobre-valores,
+    .secao-contato {
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .secao-servico {
+        padding: 72px 0;
+        gap: 38px;
+    }
+
+    .card-glass,
+    .valor-card,
+    .processo-card,
+    .servico-box,
+    .contato-card,
+    .endereco-info {
+        padding: 26px;
+    }
+
+    .hero-interno {
+        min-height: 360px;
+        padding: 72px 20px;
+    }
+
+    .slide {
+        flex-basis: 82vw;
+    }
+
+    .slide img {
+        height: 145px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 1ms !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .nav-menu {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-cta {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero-home {
+        min-height: auto;
+        padding: 90px 20px 70px;
+    }
+
+    .hero-conteudo h1 {
+        font-size: clamp(2.2rem, 10vw, 4rem);
+        line-height: 1.08;
+    }
+
+    .hero-conteudo p {
+        font-size: 1rem;
+    }
+
+    .hero-acoes {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .botao-principal,
+    .botao-secundario {
+        width: 100%;
+        max-width: 320px;
+        text-align: center;
+    }
+
+    .cards-grid,
+    .processo-grid,
+    .sobre-valores,
+    .contato-cards,
+    .secao-servicos-detalhados {
+        grid-template-columns: 1fr;
+    }
+
+    .secao-servico,
+    .secao-servico.invertido,
+    .sobre-institucional,
+    .contato-endereco {
+        grid-template-columns: 1fr;
+    }
+
+    .secao-servico.invertido .servico-texto {
+        order: 1;
+    }
+
+    .secao-servico.invertido .servico-visual {
+        order: 2;
+    }
+
+    .hero-card-flutuante {
+        position: static;
+        margin: 30px auto 0;
+        max-width: 340px;
+    }
+
+    .sobre-numeros {
+        grid-template-columns: 1fr;
+    }
+
+    .endereco-mapa iframe {
+        height: 320px;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-logo img {
+        height: 48px;
+    }
+
+    .nav-menu {
+        padding: 8px;
+        border-radius: 24px;
+    }
+
+    .nav-menu a {
+        font-size: 0.9rem;
+        padding: 10px 14px;
+    }
+
+    .nav-cta a {
+        padding: 13px 22px;
+        font-size: 0.95rem;
+    }
+
+    .hero-conteudo h1 {
+        font-size: 2.4rem;
+    }
+
+    .hero-conteudo p {
+        font-size: 0.98rem;
+    }
+
+    .secao-titulo h2,
+    .servico-texto h2,
+    .sobre-texto h2,
+    .cta-card h2,
+    .hero-interno h1 {
+        font-size: 2rem;
+    }
+
+    .secao-cards,
+    .secao-processo,
+    .secao-avaliacoes,
+    .cta-final,
+    .secao-contato,
+    .secao-servicos-detalhados,
+    .sobre-institucional,
+    .sobre-valores {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .card-glass,
+    .processo-card,
+    .servico-box,
+    .valor-card,
+    .contato-card,
+    .cta-card {
+        padding: 24px;
+    }
+
+    .carrossel {
+        grid-template-columns: 1fr;
+    }
+
+    .slide img {
+        max-height: 360px;
+        object-fit: contain;
+    }
+
+    .rodape {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+}

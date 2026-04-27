@@ -2,215 +2,186 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Serviços | MTG - Medicina do Trabalho de Guanambi</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços | MTG Medicina do Trabalho</title>
+    <meta name="description" content="Conheça os serviços da MTG: exames ocupacionais, análises clínicas, audiometria, avaliação psicológica, laudos e segurança do trabalho.">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="pagina-servicos">
 
 <header class="nav-premium">
     <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Página inicial da MTG">
+            <img src="./image/mtglogo.png" alt="MTG Medicina do Trabalho">
+        </a>
 
-        <div class="nav-logo">
-            <img src="./image/mtglogo.png" alt="MTG">
-        </div>
-
-        <nav class="nav-menu">
-            <a href="index.html" class="ativo">Início</a>
-            <a href="servicos.html">Serviços</a>
+        <nav class="nav-menu" aria-label="Menu principal">
+            <a href="index.html">Início</a>
+            <a href="servicos.html" class="ativo">Serviços</a>
             <a href="sobre.html">Sobre</a>
         </nav>
 
         <div class="nav-cta">
             <a href="contato.html">Entrar em contato</a>
         </div>
-
     </div>
 </header>
 
 <main>
-
-<!-- HERO SERVIÇOS -->
-<section class="hero-servicos">
-    <div class="overlay-verde"></div>
-    <div class="hero-servicos-conteudo">
-        <h1>Serviços</h1>
-    </div>
-</section>
-
-<!-- INTRODUÇÃO -->
-<section class="secao-texto-servicos">
-    <h2>Medicina do Trabalho</h2>
-    <p>
-        A Medicina do Trabalho ou Medicina Ocupacional é a área que busca garantir a qualidade de vida
-        dos trabalhadores, prevenindo acidentes e doenças ocupacionais, assegurando conformidade legal
-        e melhoria contínua no ambiente profissional.
-    </p>
-</section>
-
-<!-- LISTA DE SERVIÇOS -->
-<section class="secao-servicos-detalhados">
-
-    <!-- CARD -->
-    <div class="servico-box">
-        <div class="servico-header">
-            <img src="./image/icon-clinico.png" alt="Ícone Clínico">
-            <h3>Análises Clínicas</h3>
+    <section class="hero-interno servicos-hero">
+        <div class="hero-interno-conteudo fade-up">
+            <span class="eyebrow">Serviços</span>
+            <h1>Soluções completas para saúde e segurança ocupacional.</h1>
+            <p>
+                Atendemos empresas com exames, avaliações, laudos e suporte técnico para uma rotina
+                mais segura, regular e organizada.
+            </p>
         </div>
+    </section>
 
+    <section class="secao-texto-servicos fade-up">
+        <span class="eyebrow">Medicina do Trabalho</span>
+        <h2>Cuidado preventivo para proteger pessoas e empresas.</h2>
         <p>
-            As análises clínicas permitem diagnosticar a saúde do colaborador por meio de exames
-            laboratoriais realizados conforme protocolos técnicos e exigências legais.
+            A Medicina Ocupacional busca garantir a qualidade de vida dos trabalhadores,
+            prevenir acidentes e doenças ocupacionais, assegurar conformidade legal e apoiar
+            a melhoria contínua do ambiente profissional.
         </p>
+    </section>
 
-        <ul class="lista-servico">
-            <li>Hemograma completo</li>
-            <li>Glicemia</li>
-            <li>Colesterol total e frações</li>
-            <li>Triglicerídeos</li>
-            <li>Exames toxicológicos</li>
-            <li>Exames admissionais e periódicos</li>
-        </ul>
+    <section class="secao-servicos-detalhados">
+        <article class="servico-box fade-up delay-1">
+            <div class="servico-header">
+                <span class="service-icon">🧪</span>
+                <h3>Análises Clínicas</h3>
+            </div>
+            <p>Exames laboratoriais para avaliar a saúde do colaborador conforme protocolos técnicos.</p>
+            <ul class="lista-servico">
+                <li>Hemograma completo</li>
+                <li>Glicemia</li>
+                <li>Colesterol total e frações</li>
+                <li>Triglicerídeos</li>
+                <li>Exames toxicológicos</li>
+                <li>Exames admissionais e periódicos</li>
+            </ul>
+            <a href="contato.html" class="btn-servico">Fale conosco</a>
+        </article>
 
-        <a href="contato.html" class="btn-servico">Fale Conosco</a>
-    </div>
+        <article class="servico-box fade-up delay-2">
+            <div class="servico-header">
+                <span class="service-icon">🎧</span>
+                <h3>Audiometria</h3>
+            </div>
+            <p>Avaliação auditiva para colaboradores expostos a ruídos e rotinas ocupacionais específicas.</p>
+            <ul class="lista-servico">
+                <li>Audiometria admissional</li>
+                <li>Audiometria periódica</li>
+                <li>Audiometria demissional</li>
+                <li>Laudos técnicos conforme NR-7</li>
+            </ul>
+            <a href="contato.html" class="btn-servico">Fale conosco</a>
+        </article>
 
-    <!-- CARD -->
-    <div class="servico-box">
-        <div class="servico-header">
-            <img src="./image/icon-audio.png" alt="Ícone Audiometria">
-            <h3>Audiometria</h3>
-        </div>
+        <article class="servico-box fade-up delay-3">
+            <div class="servico-header">
+                <span class="service-icon">👁️</span>
+                <h3>Avaliação Oftalmológica</h3>
+            </div>
+            <p>Avaliação clínica da visão com foco na prevenção de riscos ocupacionais.</p>
+            <ul class="lista-servico">
+                <li>Acuidade visual</li>
+                <li>Visão cromática</li>
+                <li>Campo visual</li>
+                <li>Laudo ocupacional</li>
+            </ul>
+            <a href="contato.html" class="btn-servico">Fale conosco</a>
+        </article>
 
-        <p>
-            Exame ocupacional destinado à avaliação da audição dos colaboradores expostos a ruídos,
-            atendendo às normas regulamentadoras vigentes.
-        </p>
+        <article class="servico-box fade-up delay-4">
+            <div class="servico-header">
+                <span class="service-icon">🧠</span>
+                <h3>Avaliação Psicológica</h3>
+            </div>
+            <p>Avaliação psicológica ocupacional realizada conforme critérios técnicos.</p>
+            <ul class="lista-servico">
+                <li>Entrevista clínica</li>
+                <li>Testes psicológicos</li>
+                <li>Avaliação de aptidão</li>
+                <li>Laudo psicológico ocupacional</li>
+            </ul>
+            <a href="contato.html" class="btn-servico">Fale conosco</a>
+        </article>
 
-        <ul class="lista-servico">
-            <li>Audiometria admissional</li>
-            <li>Audiometria periódica</li>
-            <li>Audiometria demissional</li>
-            <li>Laudos técnicos conforme NR-7</li>
-        </ul>
+        <article class="servico-box fade-up delay-1">
+            <div class="servico-header">
+                <span class="service-icon">🩺</span>
+                <h3>Exames Ocupacionais</h3>
+            </div>
+            <p>Atendimento para acompanhar a aptidão do trabalhador em diferentes momentos do vínculo.</p>
+            <ul class="lista-servico">
+                <li>Admissional</li>
+                <li>Periódico</li>
+                <li>Retorno ao trabalho</li>
+                <li>Mudança de função</li>
+                <li>Demissional</li>
+            </ul>
+            <a href="contato.html" class="btn-servico">Fale conosco</a>
+        </article>
 
-        <a href="contato.html" class="btn-servico">Fale Conosco</a>
-    </div>
+        <article class="servico-box fade-up delay-2">
+            <div class="servico-header">
+                <span class="service-icon">📄</span>
+                <h3>Programas e Laudos</h3>
+            </div>
+            <p>Documentação técnica para apoiar a empresa na conformidade legal e na gestão de riscos.</p>
+            <ul class="lista-servico">
+                <li>PCMSO</li>
+                <li>PGR</li>
+                <li>LTCAT</li>
+                <li>Laudos técnicos</li>
+                <li>Orientações normativas</li>
+            </ul>
+            <a href="contato.html" class="btn-servico">Fale conosco</a>
+        </article>
 
-    <!-- CARD -->
-    <div class="servico-box">
-        <div class="servico-header">
-            <img src="./image/icon-oftalmo.png" alt="Ícone Oftalmologia">
-            <h3>Avaliação Oftalmológica</h3>
-        </div>
+        <article class="servico-box fade-up delay-3">
+            <div class="servico-header">
+                <span class="service-icon">🎓</span>
+                <h3>Treinamentos</h3>
+            </div>
+            <p>Capacitações e orientações voltadas à prevenção, segurança e boas práticas no trabalho.</p>
+            <ul class="lista-servico">
+                <li>Treinamentos legais</li>
+                <li>Prevenção de acidentes</li>
+                <li>Rotinas de segurança</li>
+                <li>Conscientização dos colaboradores</li>
+            </ul>
+            <a href="contato.html" class="btn-servico">Fale conosco</a>
+        </article>
 
-        <p>
-            Avaliação clínica da visão com foco na prevenção de riscos ocupacionais e
-            garantia da aptidão visual do trabalhador.
-        </p>
-
-        <ul class="lista-servico">
-            <li>Acuidade visual</li>
-            <li>Visão cromática</li>
-            <li>Campo visual</li>
-            <li>Laudo ocupacional</li>
-        </ul>
-
-        <a href="contato.html" class="btn-servico">Fale Conosco</a>
-    </div>
-
-    <!-- CARD -->
-    <div class="servico-box">
-        <div class="servico-header">
-            <img src="./image/icon-psi.png" alt="Ícone Psicologia">
-            <h3>Avaliação Psicológica</h3>
-        </div>
-
-        <p>
-            Avaliação psicológica ocupacional realizada conforme critérios técnicos,
-            auxiliando na prevenção de riscos psicossociais.
-        </p>
-
-        <ul class="lista-servico">
-            <li>Entrevista clínica</li>
-            <li>Testes psicológicos</li>
-            <li>Avaliação de aptidão</li>
-            <li>Laudo psicológico ocupacional</li>
-        </ul>
-
-        <a href="contato.html" class="btn-servico">Fale Conosco</a>
-    </div>
-
-        <div class="servico-box">
-        <div class="servico-header">
-            <img src="./image/icon-psi.png" alt="Ícone Psicologia">
-            <h3>Avaliação Psicológica</h3>
-        </div>
-
-        <p>
-            Avaliação psicológica ocupacional realizada conforme critérios técnicos,
-            auxiliando na prevenção de riscos psicossociais.
-        </p>
-
-        <ul class="lista-servico">
-            <li>Entrevista clínica</li>
-            <li>Testes psicológicos</li>
-            <li>Avaliação de aptidão</li>
-            <li>Laudo psicológico ocupacional</li>
-        </ul>
-
-        <a href="contato.html" class="btn-servico">Fale Conosco</a>
-    </div>
-
-        <div class="servico-box">
-        <div class="servico-header">
-            <img src="./image/icon-psi.png" alt="Ícone Psicologia">
-            <h3>Avaliação Psicológica</h3>
-        </div>
-
-        <p>
-            Avaliação psicológica ocupacional realizada conforme critérios técnicos,
-            auxiliando na prevenção de riscos psicossociais.
-        </p>
-
-        <ul class="lista-servico">
-            <li>Entrevista clínica</li>
-            <li>Testes psicológicos</li>
-            <li>Avaliação de aptidão</li>
-            <li>Laudo psicológico ocupacional</li>
-        </ul>
-
-        <a href="contato.html" class="btn-servico">Fale Conosco</a>
-    </div>
-
-        <div class="servico-box">
-        <div class="servico-header">
-            <img src="./image/icon-psi.png" alt="Ícone Psicologia">
-            <h3>Avaliação Psicológica</h3>
-        </div>
-
-        <p>
-            Avaliação psicológica ocupacional realizada conforme critérios técnicos,
-            auxiliando na prevenção de riscos psicossociais.
-        </p>
-
-        <ul class="lista-servico">
-            <li>Entrevista clínica</li>
-            <li>Testes psicológicos</li>
-            <li>Avaliação de aptidão</li>
-            <li>Laudo psicológico ocupacional</li>
-        </ul>
-
-        <a href="contato.html" class="btn-servico">Fale Conosco</a>
-    </div>
-
-</section>
-
-
+        <article class="servico-box destaque fade-up delay-4">
+            <div class="servico-header">
+                <span class="service-icon">💼</span>
+                <h3>Gestão Ocupacional</h3>
+            </div>
+            <p>Suporte para organizar processos, documentos, exames e demandas de saúde do trabalhador.</p>
+            <ul class="lista-servico">
+                <li>Controle de exames</li>
+                <li>Acompanhamento de prazos</li>
+                <li>Suporte para empresas</li>
+                <li>Mais organização na rotina ocupacional</li>
+            </ul>
+            <a href="contato.html" class="btn-servico">Fale conosco</a>
+        </article>
+    </section>
 </main>
 
 <footer class="rodape">
-    <p>© 2026 MTG - Medicina do Trabalho de Guanambi</p>
+    <div>
+        <strong>MTG</strong>
+        <p>Medicina do Trabalho de Guanambi</p>
+    </div>
+    <p>© 2026 MTG - Todos os direitos reservados.</p>
 </footer>
 
 </body>
